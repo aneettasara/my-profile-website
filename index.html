@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aneetta Sara Shany</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="static/images/favicon.png">
+
+  <!-- Google Fonts — TO CHANGE FONTS, update this link and css/styles.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Main Stylesheet — edit css/styles.css for all visual styling -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!--
+  ============================================================
+  INDEX.HTML — Page Assembly Shell
+  ============================================================
+
+  This file loads all sections from the sections/ folder and
+  all scripts from the js/ folder.
+
+  FILE MAP (what to edit and where):
+  ─────────────────────────────────────────────────────
+  STYLING          → css/styles.css          (colors, fonts, layout)
+  ─────────────────────────────────────────────────────
+  NAVIGATION       → sections/nav.html       (logo, links, socials)
+  CARBON TRACKER   → sections/eco-widget.html (CO₂ stats display)
+  HERO / LANDING   → sections/hero.html      (name, tagline, CTA)
+  ABOUT ME         → sections/about.html     (photo, bio, achievements)
+  ARTICLES         → sections/writings.html  (publications, blogs)
+  GITHUB PROJECTS  → sections/projects.html  (project cards)
+  RESUME / CV      → sections/resume.html    (experience, skills)
+  CONTACT & FOOTER → sections/contact.html   (email, socials, footer)
+  ─────────────────────────────────────────────────────
+  CUSTOM CURSOR    → js/cursor.js            (green dot + ring)
+  PARTICLE BG      → js/particles.js         (floating green particles)
+  SCROLL ANIMATIONS→ js/scroll-reveal.js     (fade-in on scroll)
+  ENERGY TRACKING  → js/eco-tracker.js       (CO₂ counter animation)
+  ACTIVE NAV       → js/active-nav.js        (highlight nav on scroll)
+  ─────────────────────────────────────────────────────
+  Run: python3 -m http.server 8080
+  Then open: http://localhost:8080
+  ============================================================
+-->
+
+  <!-- Custom cursor elements -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- Particle background canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Section containers — filled by the loader script below -->
+  <div id="section-nav"></div>
+
+  <div id="section-hero"></div>
+  <div id="section-about"></div>
+  <div id="section-writings"></div>
+  <div id="section-projects"></div>
+  <div id="section-resume"></div>
+  <div id="section-contact"></div>
+
+  <script>
+    /*
+     * Section Loader
+     * Fetches each section HTML file and injects it into its container.
+     * After all sections are loaded, initializes interactivity scripts.
+     */
+    const sectionFiles = [
+      { id: 'section-nav', file: 'sections/nav.html' },
+
+      { id: 'section-hero', file: 'sections/hero.html' },
+      { id: 'section-about', file: 'sections/about.html' },
+      { id: 'section-writings', file: 'sections/writings.html' },
+      { id: 'section-projects', file: 'sections/projects.html' },
+      { id: 'section-resume', file: 'sections/resume.html' },
+      { id: 'section-contact', file: 'sections/contact.html' },
+    ];
+
+    async function loadSections() {
+      const promises = sectionFiles.map(async ({ id, file }) => {
+        try {
+          const res = await fetch(file);
+          const html = await res.text();
+          document.getElementById(id).innerHTML = html;
+        } catch (err) {
+          console.error(`Failed to load ${file}:`, err);
+        }
+      });
+
+      await Promise.all(promises);
+
+      // All sections loaded — now initialize interactive scripts
+      const scripts = [
+        'js/cursor.js',
+        'js/particles.js',
+        'js/scroll-reveal.js',
+        'js/eco-tracker.js',
+        'js/active-nav.js',
+      ];
+
+      scripts.forEach(src => {
+        const s = document.createElement('script');
+        s.src = src;
+        document.body.appendChild(s);
+      });
+    }
+
+    loadSections();
+  </script>
+
+  <script src="js/eco-tracker.js"></script>
+
+</body>
+
+</html>

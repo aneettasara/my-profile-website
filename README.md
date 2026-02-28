@@ -131,5 +131,6 @@ Zero npm. Zero bundlers. Zero build process. Clone → serve → done.
 
 ---
 
-Last updated: 2026-02-26
-Author: Aneetta Sara Shany
+**Last updated: 2026-02-26**
+
+**Author: Aneetta Sara Shany**

@@ -1,9 +1,9 @@
 # Aneetta Sara Shany — Personal Portfolio 2026
 
 Software Researcher
-Built with plain HTML/CSS/JS · Hosted on PythonAnywhere
+Built with plain HTML/CSS/JS · Hosted on Github Pages
 
-Live site: https://pyaneetta.pythonanywhere.com
+Live site: https://aneettasara.github.io/
 
 ---
 
@@ -131,6 +131,6 @@ Zero npm. Zero bundlers. Zero build process. Clone → serve → done.
 
 ---
 
-**Last updated: 2026-02-26**
+*Last updated: 23 August 2026*
 
-**Author: Aneetta Sara Shany**
+***Author: Aneetta Sara Shany***
